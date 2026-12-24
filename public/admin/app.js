@@ -35,7 +35,7 @@ function needLogin(action) {
 
 async function loadProfile() {
   const { data: { session } } = await sb.auth.getSession();
-  profile = session ? (await sb.from('profiles').select('*').eq('id', session.user.id).single()).data : null;
+  profile = session ? (await sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle()).data : null;
   nav.innerHTML = `<ul class="navbar-nav me-auto">
     <li class="nav-item"><a class="nav-link" href="/">View site</a></li>
     ${canWrite() ? '<li class="nav-item"><a class="nav-link" href="#/new">Write</a></li>' : ''}
@@ -260,5 +260,10 @@ async function route() {
   return home();
 }
 window.addEventListener('hashchange', route);
-sb.auth.onAuthStateChange(async (ev) => { if (['SIGNED_IN', 'SIGNED_OUT'].includes(ev)) { await loadProfile(); route(); } });
-(async () => { await loadProfile(); route(); })();
+let lastUid;
+sb.auth.onAuthStateChange((ev, session) => {
+  const uid = session?.user?.id || null;
+  if (uid === lastUid) return;          // ignore repeat events (e.g. tab refocus)
+  lastUid = uid;
+  setTimeout(async () => { await loadProfile(); route(); }, 0); // run outside the callback
+});
