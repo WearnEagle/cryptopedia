@@ -10,7 +10,7 @@ export function generateMetadata({ params }) {
 }
 export default async function Category({ params }) {
   const c = find(params.name); if (!c) notFound();
-  const { data } = await supabase.from('posts').select('title,slug,excerpt,cover_url,category,created_at,profiles(username)')
+  const { data } = await supabase.from('posts').select('title,slug,excerpt,cover_url,category,created_at,profiles!author_id(username)')
     .eq('status', 'published').eq('category', c).order('created_at', { ascending: false }).limit(30);
   return (<><h1 className="mb-0">{c}</h1><div className="row g-4"><div className="col-lg-8"><PostList posts={data || []} /></div><div className="col-lg-4"><Sidebar /></div></div></>);
 }

@@ -50,7 +50,7 @@ async function loadProfile() {
 /* ---------- views ---------- */
 async function home() {
   app.innerHTML = spinner;
-  const { data, error } = await sb.from('posts').select('id,title,excerpt,cover_url,created_at,profiles(username)')
+  const { data, error } = await sb.from('posts').select('id,title,excerpt,cover_url,created_at,profiles!author_id(username)')
     .eq('status', 'published').order('created_at', { ascending: false }).limit(40);
   if (error) return app.innerHTML = `<div class="alert alert-danger">${esc(error.message)}</div>`;
   app.innerHTML = `<div class="row g-4">${data.map(p => `
@@ -64,7 +64,7 @@ async function home() {
 
 async function postView(id) {
   app.innerHTML = spinner;
-  const { data: p } = await sb.from('posts').select('*,profiles(username)').eq('id', id).maybeSingle();
+  const { data: p } = await sb.from('posts').select('*,profiles!author_id(username)').eq('id', id).maybeSingle();
   if (!p) return app.innerHTML = '<div class="alert alert-warning">Post not found.</div>';
   setSeo(p.title, p.excerpt);
   const [{ count }, mine, { data: cs }] = await Promise.all([
@@ -146,7 +146,7 @@ async function editor(id) {
 async function dashboard() {
   if (!canWrite() && !isStaff()) return denied();
   app.innerHTML = spinner;
-  let q = sb.from('posts').select('id,title,status,created_at,author_id,profiles(username)').order('created_at', { ascending: false });
+  let q = sb.from('posts').select('id,title,status,created_at,author_id,profiles!author_id(username)').order('created_at', { ascending: false });
   if (!isStaff()) q = q.eq('author_id', profile.id);
   const { data = [] } = await q;
   app.innerHTML = `<div class="d-flex justify-content-between mb-3"><h1 class="h3">${isStaff() ? 'All posts' : 'My posts'}</h1>

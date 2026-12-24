@@ -9,7 +9,7 @@ import Engagement from '@/components/Engagement';
 import Sidebar from '@/components/Sidebar';
 export const revalidate = 300;
 
-const getPost = async slug => (await supabase.from('posts').select('*,profiles(username)').eq('slug', slug).eq('status', 'published').maybeSingle()).data;
+const getPost = async slug => (await supabase.from('posts').select('*,profiles!author_id(username)').eq('slug', slug).eq('status', 'published').maybeSingle()).data;
 export async function generateMetadata({ params }) {
   const p = await getPost(params.slug); if (!p) return {};
   return { title: p.title, description: p.excerpt, alternates: { canonical: `/post/${p.slug}` },
