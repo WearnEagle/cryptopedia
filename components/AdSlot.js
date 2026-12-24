@@ -14,13 +14,14 @@ export default function AdSlot({ name }) {
   }, []);
   if (!cfg) return null;
   const s = wide ? cfg.desktop : cfg.mobile;
+  if (!s.html) return null;
   return (
     <aside className="ad-wrap" style={{ minHeight: s.h + 26 }} aria-label="Advertisement">
       <small className="ad-label">Advertisement</small>
       {ok && s.html && (
         <iframe key={path + name + wide} title="Advertisement" width={s.w} height={s.h} loading="lazy"
           sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-same-origin"
-          srcDoc={`<body style="margin:0;overflow:hidden">${s.html}</body>`}
+          srcDoc={`<style>html,body{margin:0;height:100%;overflow:hidden}</style><body>${s.html}</body>`}
           style={{ border: 0, maxWidth: '100%' }} />
       )}
     </aside>
