@@ -29,6 +29,18 @@ export default function RootLayout({ children }) {
             <div className="d-flex gap-3 small"><Link href="/category/basics">Basics</Link><Link href="/category/news">News</Link><Link href="/about">About</Link><a href="/admin">Write</a></div>
           </div>
         </nav>
+
+        <div className="container text-center" dangerouslySetInnerHTML={{ __html: `
+<div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+          <iframe data-aa='2467127' src='//acceptable.a-ads.com/2467127/?size=Adaptive'
+                            style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+        </div>
+
+<!-- END AADS AD UNIT 2467127 -->
+` }} />
+        <!-- BEGIN AADS AD UNIT 2467127 -->
+
+
         <div className="container"><AdSlot name="header" /></div>
         <main className="container py-3">{children}</main>
         <div className="container"><AdSlot name="footer" /></div>
