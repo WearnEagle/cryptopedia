@@ -40,10 +40,10 @@ export default async function Post({ params }) {
           {blocks.map((b, i) => (
             <Fragment key={i}>
               <div dangerouslySetInnerHTML={{ __html: b }} />
-              {blocks.length > 4 && (i === 2 || i === 7) && i < blocks.length - 1 && <AdSlot name="inArticle" />}
+            {blocks.length > 4 && i === 2 && <AdSlot name="inArticle" />}
             </Fragment>))}
         </div>
-        <AdSlot name="inArticle" />
+       
         <Engagement postId={p.id} />
         {related?.length > 0 && (<section className="mt-5"><h2 className="h4">Keep reading</h2><ul>{related.map(r => <li key={r.slug}><Link href={`/post/${r.slug}`}>{r.title}</Link></li>)}</ul></section>)}
       </article>
